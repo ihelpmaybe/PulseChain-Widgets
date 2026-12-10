@@ -40,9 +40,11 @@ You can install one app or both.
 
 ## iPhone / App Store
 
-There is **no iPhone build** in this repo today. iOS cannot install these Android APKs.
+Android APKs will not install on iPhone. This repo also ships an **Apple (SwiftUI + WidgetKit) port** under [`apple/`](./apple/).
 
-You are welcome to **fork this project**, build an Apple (WidgetKit / iOS) version, and **submit it to the App Store yourself**. That store listing, Apple developer account, review, and compliance are **your** responsibility.
+- Build on a **Mac with Xcode** (see [`apple/README.md`](./apple/README.md) — XcodeGen → open project → sign with your team).
+- **App Store:** submit the builds yourself. Listing, privacy labels, and review are your responsibility.
+- **Sideload:** use your own tooling if you choose. This project does not ship jailbreak tools or jailbreak how-tos.
 
 ## Publishing to Google Play (or other Android stores)
 
