@@ -42,6 +42,9 @@ data class GlancePayload(
             strips = listOf(
                 GlanceStrip.placeholder("HEX"),
                 GlanceStrip.placeholder("PLS"),
+                GlanceStrip.placeholder("PLSX"),
+                GlanceStrip.placeholder("INC"),
+                GlanceStrip.placeholder("PRVX"),
             ),
             chainName = "PulseChain",
             chainStatus = "unknown",

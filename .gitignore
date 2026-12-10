@@ -20,8 +20,7 @@ _release/
 # Generated glance
 **/shared/live-glance.json
 
-# Not part of PulseChain Widgets ship (phone widgets only)
-pulse-glance/android/wear/
+# Mac / research not shipped with Android APKs
 pulse-glance/apple/
 pulse-glance/starters/
 pulse-glance/docs/_research-*.md

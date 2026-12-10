@@ -9,6 +9,7 @@ import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import com.ihelpmaybe.pulseglance.GlanceClient
+import com.ihelpmaybe.pulseglance.WatchlistStore
 import java.util.concurrent.TimeUnit
 
 class GlanceRefreshWorker(

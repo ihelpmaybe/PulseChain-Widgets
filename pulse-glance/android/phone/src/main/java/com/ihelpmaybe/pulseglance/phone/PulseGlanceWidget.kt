@@ -6,9 +6,12 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.view.View
 import android.widget.RemoteViews
 import com.ihelpmaybe.pulseglance.GlanceClient
 import com.ihelpmaybe.pulseglance.GlancePayload
+import com.ihelpmaybe.pulseglance.GlanceStrip
+import com.ihelpmaybe.pulseglance.WatchlistStore
 import java.util.Locale
 
 class PulseGlanceWidget : AppWidgetProvider() {
@@ -30,6 +33,26 @@ class PulseGlanceWidget : AppWidgetProvider() {
     }
 
     companion object {
+        private const val SLOT_COUNT = 5
+
+        private data class SlotIds(val row: Int, val label: Int, val primary: Int, val secondary: Int)
+
+        private val SLOTS = listOf(
+            SlotIds(R.id.slot0_row, R.id.slot0_label, R.id.slot0_primary, R.id.slot0_secondary),
+            SlotIds(R.id.slot1_row, R.id.slot1_label, R.id.slot1_primary, R.id.slot1_secondary),
+            SlotIds(R.id.slot2_row, R.id.slot2_label, R.id.slot2_primary, R.id.slot2_secondary),
+            SlotIds(R.id.slot3_row, R.id.slot3_label, R.id.slot3_primary, R.id.slot3_secondary),
+            SlotIds(R.id.slot4_row, R.id.slot4_label, R.id.slot4_primary, R.id.slot4_secondary),
+        )
+
+        private val LABEL_COLORS = intArrayOf(
+            R.color.hex_orange,
+            R.color.pulse_pink,
+            R.color.pulse_cyan,
+            R.color.hex_orange,
+            R.color.pulse_pink,
+        )
+
         fun push(context: Context, glance: GlancePayload) {
             val manager = AppWidgetManager.getInstance(context)
             val ids = manager.getAppWidgetIds(ComponentName(context, PulseGlanceWidget::class.java))
@@ -44,15 +67,17 @@ class PulseGlanceWidget : AppWidgetProvider() {
 
         private fun render(context: Context, glance: GlancePayload): RemoteViews {
             val views = RemoteViews(context.packageName, R.layout.widget_glance)
-            views.setTextViewText(R.id.hex_label, friendlyLabel(glance.hexLabel))
-            views.setTextViewText(R.id.hex_primary, compactPrice(glance.hexPrimary))
-            views.setTextViewText(R.id.hex_secondary, compactChange(glance.hexChange24h))
-            views.setTextColor(R.id.hex_secondary, changeColor(context, glance.hexChange24h))
+            val strips = glance.strips.take(SLOT_COUNT)
 
-            views.setTextViewText(R.id.pls_label, friendlyLabel(glance.plsLabel))
-            views.setTextViewText(R.id.pls_primary, compactPrice(glance.plsPrimary))
-            views.setTextViewText(R.id.pls_secondary, compactChange(glance.plsChange24h))
-            views.setTextColor(R.id.pls_secondary, changeColor(context, glance.plsChange24h))
+            SLOTS.forEachIndexed { index, slot ->
+                val strip = strips.getOrNull(index)
+                if (strip == null) {
+                    views.setViewVisibility(slot.row, View.GONE)
+                } else {
+                    views.setViewVisibility(slot.row, View.VISIBLE)
+                    bindStrip(context, views, slot, strip, index)
+                }
+            }
 
             views.setTextViewText(R.id.chain_label, "Pulse")
             views.setTextViewText(R.id.chain_primary, glance.chainWord())
@@ -81,6 +106,20 @@ class PulseGlanceWidget : AppWidgetProvider() {
             return views
         }
 
+        private fun bindStrip(
+            context: Context,
+            views: RemoteViews,
+            slot: SlotIds,
+            strip: GlanceStrip,
+            index: Int,
+        ) {
+            views.setTextViewText(slot.label, friendlyLabel(strip.label))
+            views.setTextColor(slot.label, context.getColor(LABEL_COLORS[index % LABEL_COLORS.size]))
+            views.setTextViewText(slot.primary, compactPrice(strip.primary))
+            views.setTextViewText(slot.secondary, compactChange(strip.change24h))
+            views.setTextColor(slot.secondary, changeColor(context, strip.change24h))
+        }
+
         /** Keep the whole price readable on a home tile — no ellipsis into zeros. */
         private fun compactPrice(formatted: String): String {
             if (formatted == "—" || formatted == "…") return formatted
@@ -93,7 +132,6 @@ class PulseGlanceWidget : AppWidgetProvider() {
                     "$$s"
                 }
                 else -> {
-                    // 0.00000418 → $0.0000042 (7–8 sig digits, still short)
                     val s = String.format(Locale.US, "%.8f", n).trimEnd('0').trimEnd('.')
                     "$$s"
                 }
@@ -102,7 +140,7 @@ class PulseGlanceWidget : AppWidgetProvider() {
 
         private fun compactChange(change: Double?): String {
             if (change == null) return "—"
-            val sign = if (change > 0) "+" else if (change < 0) "" else ""
+            val sign = if (change > 0) "+" else ""
             return String.format(Locale.US, "%s%.1f%%", sign, change)
         }
 
@@ -116,7 +154,7 @@ class PulseGlanceWidget : AppWidgetProvider() {
             return context.getColor(id)
         }
 
-        private fun friendlyLabel(raw: String): String = when (raw.uppercase()) {
+        private fun friendlyLabel(raw: String): String = when (raw.uppercase(Locale.US)) {
             "WPLS" -> "PLS"
             else -> raw
         }

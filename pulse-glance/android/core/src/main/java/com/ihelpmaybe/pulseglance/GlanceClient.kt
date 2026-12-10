@@ -6,6 +6,8 @@ import java.net.HttpURLConnection
 import java.net.URL
 import java.time.Instant
 import java.util.Locale
+import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
 
 /**
  * Read-only DexScreener glances for any listed coin + PulseChain block age.
@@ -32,28 +34,38 @@ object GlanceClient {
 
     fun load(watchlist: List<WatchItem> = WatchItem.DEFAULTS): GlancePayload {
         val items = watchlist.ifEmpty { WatchItem.DEFAULTS }.take(8)
-        val chain = runCatching { readChain() }.getOrNull()
-        val quotes = runCatching { readQuotes(items) }.getOrElse { emptyMap() }
-        val strips = items.map { item ->
-            val quote = quotes[item.key]
-            GlanceStrip(
-                label = quote?.symbol?.takeIf { it.isNotBlank() } ?: item.label,
-                primary = formatUsd(quote?.priceUsd),
-                secondary = formatChangeSecondary(quote),
-                change24h = quote?.change24h,
-                pairUrl = quote?.pairUrl ?: item.pairUrl,
-                chainId = item.chainId,
-                address = item.address,
+        // Chain heartbeat + Dex quotes are independent — run together.
+        val pool = Executors.newFixedThreadPool(2)
+        try {
+            val chainFut = pool.submit<ChainRead?> { runCatching { readChain() }.getOrNull() }
+            val quotesFut = pool.submit<Map<String, TokenQuote>> {
+                runCatching { readQuotes(items) }.getOrElse { emptyMap() }
+            }
+            val chain = chainFut.get(14, TimeUnit.SECONDS)
+            val quotes = quotesFut.get(14, TimeUnit.SECONDS)
+            val strips = items.map { item ->
+                val quote = quotes[item.key]
+                GlanceStrip(
+                    label = quote?.symbol?.takeIf { it.isNotBlank() } ?: item.label,
+                    primary = formatUsd(quote?.priceUsd),
+                    secondary = formatChangeSecondary(quote),
+                    change24h = quote?.change24h,
+                    pairUrl = quote?.pairUrl ?: item.pairUrl,
+                    chainId = item.chainId,
+                    address = item.address,
+                )
+            }
+            return GlancePayload(
+                updatedAt = Instant.now().toString(),
+                source = SOURCE,
+                strips = strips,
+                chainName = "PulseChain",
+                chainStatus = chain?.status ?: "unknown",
+                blockAgeSec = chain?.ageSec,
             )
+        } finally {
+            pool.shutdownNow()
         }
-        return GlancePayload(
-            updatedAt = Instant.now().toString(),
-            source = SOURCE,
-            strips = strips,
-            chainName = "PulseChain",
-            chainStatus = chain?.status ?: "unknown",
-            blockAgeSec = chain?.ageSec,
-        )
     }
 
     /**
@@ -230,10 +242,10 @@ object GlanceClient {
     private fun http(method: String, url: String, body: String?): String {
         val conn = (URL(url).openConnection() as HttpURLConnection).apply {
             requestMethod = method
-            connectTimeout = 15_000
-            readTimeout = 20_000
+            connectTimeout = 8_000
+            readTimeout = 12_000
             setRequestProperty("Accept", "application/json")
-            setRequestProperty("User-Agent", "PulseGlance/0.4")
+            setRequestProperty("User-Agent", "PulseGlance/0.5")
             if (body != null) {
                 doOutput = true
                 setRequestProperty("Content-Type", "application/json")

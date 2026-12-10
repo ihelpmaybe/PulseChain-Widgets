@@ -17,3 +17,4 @@ dependencyResolutionManagement {
 rootProject.name = "pulse-glance"
 include(":core")
 include(":phone")
+include(":wear")

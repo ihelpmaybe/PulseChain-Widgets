@@ -11,9 +11,8 @@ android {
         applicationId = "com.ihelpmaybe.pulseglance"
         minSdk = 26
         targetSdk = 34
-        versionCode = 7
-        versionName = "0.5.2"
-
+        versionCode = 9
+        versionName = "0.6.1"
     }
 
     buildTypes {
@@ -39,4 +38,5 @@ android {
 dependencies {
     implementation(project(":core"))
     implementation("androidx.work:work-runtime-ktx:2.9.1")
+    implementation("com.google.android.gms:play-services-wearable:18.2.0")
 }

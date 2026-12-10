@@ -1,10 +1,10 @@
 # PulseChain Widgets
 
-Android **phone** home-screen widgets for PulseChain / HEX. **MIT open source.**
+Android **phone** home-screen widgets + **Wear OS** Pulse Glance for PulseChain / HEX. **MIT open source.**
 
 | App | What it does |
 |-----|--------------|
-| **Pulse Glance** | DexScreener watchlist prices (any coin) + PulseChain heartbeat |
+| **Pulse Glance** | DexScreener watchlist prices (any coin) + PulseChain heartbeat — **phone widget + Wear OS** |
 | **Hex Countdown** | HEX stake maturity countdown + 14-day grace |
 
 Unofficial. Not financial advice. Not affiliated with HEX.COM, PulseChain, or Richard Heart.
@@ -17,8 +17,11 @@ These APKs are sideloaded from GitHub Releases (not published by this project on
 
 Open the latest **[Release](https://github.com/ihelpmaybe/PulseChain-Widgets/releases/latest)** and download:
 
-- `pulse-glance.apk` — prices widget
+- `pulse-glance.apk` — prices widget (phone)
+- `pulse-glance-wear.apk` — prices on Wear OS / Galaxy Watch (when published)
 - `hex-countdown.apk` — stake countdown widget
+
+Wear builds also from source (`pulse-glance` → `-Target wear`) and sideload with `adb install` over wireless debugging.
 
 ### 2. Allow install from this source
 
@@ -26,7 +29,7 @@ On your phone, open the downloaded file. If Android blocks it, allow installs fr
 
 ### 3. Open the app once
 
-- **Pulse Glance** — paste a DexScreener link, contract, or ticker (defaults include HEX + PLS), tap refresh if needed.
+- **Pulse Glance** — paste a DexScreener link, contract, or ticker (defaults: HEX, PLS, PLSX, INC, PRVX), tap refresh / **Sync to watch** if needed. Home widget shows up to five coins + Pulse status.
 - **Hex Countdown** — paste a wallet address **or** import a HEX Watch maturity `.ics`, then refresh.
 
 ### 4. Add the home-screen widget
@@ -59,9 +62,10 @@ Same deal: this project ships source + GitHub APKs under the **MIT License**. Yo
 Needs JDK 17+ and an Android SDK (`ANDROID_HOME` or `android/local.properties` → `sdk.dir`).
 
 ```powershell
-# Pulse Glance
+# Pulse Glance (phone and/or Wear)
 cd pulse-glance
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-apk.ps1 -Target phone
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-apk.ps1 -Target wear
 
 # Hex Countdown
 cd ..\hex-countdown
@@ -71,4 +75,5 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-apk.ps1
 APK outputs:
 
 - `pulse-glance/android/phone/build/outputs/apk/debug/phone-debug.apk`
+- `pulse-glance/android/wear/build/outputs/apk/debug/wear-debug.apk`
 - `hex-countdown/android/app/build/outputs/apk/debug/app-debug.apk`

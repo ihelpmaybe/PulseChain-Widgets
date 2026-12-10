@@ -10,6 +10,7 @@ import android.widget.TextView
 import com.ihelpmaybe.pulseglance.GlanceClient
 import com.ihelpmaybe.pulseglance.GlancePayload
 import com.ihelpmaybe.pulseglance.WatchItem
+import com.ihelpmaybe.pulseglance.WatchlistStore
 
 class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -23,8 +24,14 @@ class MainActivity : Activity() {
         findViewById<Button>(R.id.watch_reset).setOnClickListener {
             paintWatchlist(WatchlistStore.reset(this))
             status(getString(R.string.watchlist_reset_done))
+            WatchlistBridge.pushToWatch(this)
             refresh()
         }
+        findViewById<Button>(R.id.watch_sync).setOnClickListener {
+            WatchlistBridge.pushToWatch(this)
+            status(getString(R.string.watchlist_sync) + "…")
+        }
+        WatchlistBridge.pushToWatch(this)
         refresh()
     }
 
@@ -63,6 +70,7 @@ class MainActivity : Activity() {
                     input.text.clear()
                     paintWatchlist(next)
                     status(getString(R.string.watchlist_added, item.label, item.chainId))
+                    WatchlistBridge.pushToWatch(this@MainActivity, next)
                     refresh()
                 }.onFailure { err ->
                     status(err.message ?: getString(R.string.watchlist_resolve_fail))
@@ -95,8 +103,10 @@ class MainActivity : Activity() {
                 text = getString(R.string.watchlist_remove)
                 isAllCaps = false
                 setOnClickListener {
-                    paintWatchlist(WatchlistStore.remove(this@MainActivity, item.key))
+                    val next = WatchlistStore.remove(this@MainActivity, item.key)
+                    paintWatchlist(next)
                     status(getString(R.string.watchlist_removed, item.label))
+                    WatchlistBridge.pushToWatch(this@MainActivity, next)
                     refresh()
                 }
             }

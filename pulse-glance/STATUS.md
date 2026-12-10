@@ -6,12 +6,13 @@
 
 ## Recent
 
-- 2026-12-10 — Phone v0.4: paste DexScreener link / contract / ticker → watchlist. Widget shows first two slots. Schema `strips[]` + `shared/watchlist.json`.
-- 2026-12-07 — Schema v0.3: `source`, `change24h`, `pairUrl`. DexScreener batch quotes. Phone WorkManager 30m. Desktop cards link to pairs. Phone/Wear APKs rebuilt.
-- 2026-12-07 — Wrap research shortlist filed. Lean SDK + first APKs. Desktop smoke.
+- 2026-12-10 — Phone widget shows up to five watchlist coins + Pulse status.
+- 2026-12-10 — Phone owns watchlist (premiers default; any Dex coin). Pushes to paired Wear via MessageClient; watch requests on open. Sync button on phone.
+- 2026-12-10 — Wear OS APK wired into Gradle; logos + full-face splash; shared `WatchlistStore` in `:core`.
+- 2026-12-10 — Phone paste DexScreener link / contract / ticker → watchlist. Schema `strips[]` + `shared/watchlist.json`.
+- 2026-12-07 — Schema v0.3: `source`, `change24h`, `pairUrl`. DexScreener batch quotes. Phone WorkManager 30m. Desktop cards link to pairs.
 
 ## Next
 
-1. Optional medium widget for more than two strips.
-2. Wear / desktop share the same watchlist file.
-3. Apple Watch remains Mac-parked until an Xcode build host is available.
+1. Apple Watch remains Mac-parked until an Xcode build host is available.
+2. Optional Play / GitHub Release packaging for the Wear APK beside the phone APK.
