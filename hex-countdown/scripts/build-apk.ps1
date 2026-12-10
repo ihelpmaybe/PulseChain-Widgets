@@ -13,12 +13,10 @@ if (-not (Get-Command java -ErrorAction SilentlyContinue)) {
   Fail "JDK not on PATH (need 17+)."
 }
 
-$leanSibling = Join-Path (Split-Path $root -Parent) "pulse-hex-smartwatch\.android-sdk"
 $lean = Join-Path $root ".android-sdk"
 $sdk = $env:ANDROID_HOME
 if (-not $sdk) { $sdk = $env:ANDROID_SDK_ROOT }
 if (-not $sdk -and (Test-Path $lean)) { $sdk = $lean }
-if (-not $sdk -and (Test-Path $leanSibling)) { $sdk = $leanSibling }
 if (-not $sdk) {
   $guess = Join-Path $env:LOCALAPPDATA "Android\Sdk"
   if (Test-Path $guess) { $sdk = $guess }

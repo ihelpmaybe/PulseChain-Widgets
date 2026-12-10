@@ -1,5 +1,6 @@
-# Local verify
+# Local verify / release staging
 **/_smoke/
+_release/
 
 # Android / Gradle
 **/.gradle/
