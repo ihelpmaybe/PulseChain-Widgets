@@ -1,5 +1,6 @@
 package com.ihelpmaybe.hexcountdown
 
+import android.content.Context
 import org.json.JSONObject
 import java.math.BigInteger
 import java.net.HttpURLConnection
@@ -9,6 +10,7 @@ import java.util.Locale
 /**
  * Minimal HEX stake import — same reads HEX Watch uses for countdown:
  * currentDay, stakeCount, stakeLists. PulseChain first; Ethereum optional.
+ * Custom RPC (prefs / rpc.local.json) tried before public failover.
  */
 object HexRpc {
     const val HEX = "0x2b591e99afE9f32eAA6214f7B7629768c40Eeb39"
@@ -16,25 +18,19 @@ object HexRpc {
     private const val SEL_STAKE_COUNT = "33060d90"
     private const val SEL_STAKE_LISTS = "2607443b"
 
-    private val RPCS = mapOf(
-        "pulsechain" to listOf(
-            "https://rpc.pulsechain.com",
-            "https://pulsechain.publicnode.com",
-        ),
-        "ethereum" to listOf(
-            "https://ethereum.publicnode.com",
-            "https://cloudflare-eth.com",
-        ),
-    )
-
-    fun loadOpenStakes(address: String, chains: List<String> = listOf("pulsechain", "ethereum")): SnapshotCache {
+    fun loadOpenStakes(
+        context: Context,
+        address: String,
+        chains: List<String> = listOf("pulsechain", "ethereum"),
+    ): SnapshotCache {
         val normalized = normalizeAddress(address)
         val all = ArrayList<StakeRow>()
         var day = HexMath.estimateHexDay()
         var rpcUsed = ""
         var chainUsed = chains.firstOrNull() ?: "pulsechain"
         for (chain in chains) {
-            val urls = RPCS[chain] ?: continue
+            val urls = RpcEndpoints.urls(context, chain)
+            if (urls.isEmpty()) continue
             var lastErr: Exception? = null
             for (rpc in urls) {
                 try {
@@ -148,7 +144,7 @@ object HexRpc {
             doOutput = true
             setRequestProperty("Content-Type", "application/json")
             setRequestProperty("Accept", "application/json")
-            setRequestProperty("User-Agent", "HexCountdown/0.1")
+            setRequestProperty("User-Agent", "HexCountdown/0.4")
         }
         try {
             conn.outputStream.use { it.write(body.toByteArray(Charsets.UTF_8)) }

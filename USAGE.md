@@ -58,6 +58,7 @@ The phone owns the data. Wear OS shows the same “next stake” countdown after
 3. Tap **Save** / **Refresh**. Stakes are stored on the phone (no seed phrase).
 4. Add the **Hex Countdown** home-screen widget.
 5. Optional: tap **Sync to watch** when Wear Hex Countdown is installed and paired.
+6. Optional: paste a **Custom RPC** URL for PulseChain and/or Ethereum at the bottom of the phone app (empty = public failover). Never put a personal node into the published repo files.
 
 ### Wear OS / Galaxy Watch
 

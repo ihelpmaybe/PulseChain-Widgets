@@ -2,23 +2,21 @@
 
 ## Mode
 
-`face` — stake maturity + 14-day grace countdown (phone widget + Wear OS).
+`maintain` — stake maturity + 14-day grace (phone widget + Wear OS).
 
 ## Contract
 
-- Paste wallet → same HEX reads as HEX Watch (`currentDay` / `stakeCount` / `stakeLists`)
+- Paste wallet → HEX stakeLists (PulseChain + Ethereum)
 - Or import HEX Watch maturity `.ics`
-- Phone owns snapshot; **Sync to watch** / watch open pushes via Wear MessageClient
-- No background RPC; widget paints cache; alarm only for next end/grace day
-- PulseChain + Ethereum open stakes
+- Phone owns snapshot; Wear sync via MessageClient (+ connected-node fallback)
+- Custom RPC optional (in-app); shipped `rpc.json` empty
+- No background RPC; widget paints cache; alarm for next end/grace day
 
 ## Verified
 
-- 2026-12-10 — Sideloaded on a test phone. Demo wallet imported open stakes (PLS+ETH), headline days-to-end with grace +14d on each row. No background RPC.
-- 2026-12-10 — Wear OS app + phone sync wired (build/install next on paired watch).
+- 2026-12-10 — Phone + Wear APKs built; demo wallet on device; Wear face shows days-until-end
+- 2026-12-10 — Custom RPC prefs + Wear capability advertise / node fallback
 
 ## Next
 
-1. Optional: HSI stakes
-2. Custom RPC file (empty shipped)
-3. Apple Watch Hex Countdown (source TBD; phone Apple widget already exists)
+maintain

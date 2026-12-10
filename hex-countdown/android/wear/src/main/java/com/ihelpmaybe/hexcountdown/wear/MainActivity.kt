@@ -49,6 +49,7 @@ private val Card = Color(0xFF140E18)
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        StakePull.advertise(this)
         StakePull.requestFromPhone(this)
         setContent {
             MaterialTheme {

@@ -9,6 +9,7 @@ Part of **[PulseChain Widgets](https://github.com/ihelpmaybe/PulseChain-Widgets)
 - Paste a wallet or import a HEX Watch maturity `.ics` on the **phone**
 - Phone stores open stakes and shows days until **end** (then grace)
 - **Sync to watch** pushes that snapshot to Wear OS — same next-maturity face
+- Optional **Custom RPC** fields on the phone (shipped `rpc.json` stays empty)
 - No background RPC — refresh on paste, Refresh, or maturity/grace alarm
 - Unofficial. Not financial advice.
 

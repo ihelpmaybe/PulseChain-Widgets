@@ -31,6 +31,22 @@ class MainActivity : Activity() {
             StakeBridge.pushToWatch(this, null)
             status("Cleared")
         }
+        findViewById<EditText>(R.id.input_rpc_pulse).setText(RpcEndpoints.loadCustom(this, "pulsechain"))
+        findViewById<EditText>(R.id.input_rpc_eth).setText(RpcEndpoints.loadCustom(this, "ethereum"))
+        findViewById<Button>(R.id.btn_save_rpc).setOnClickListener {
+            RpcEndpoints.saveCustom(
+                this,
+                "pulsechain",
+                findViewById<EditText>(R.id.input_rpc_pulse).text?.toString().orEmpty(),
+            )
+            RpcEndpoints.saveCustom(
+                this,
+                "ethereum",
+                findViewById<EditText>(R.id.input_rpc_eth).text?.toString().orEmpty(),
+            )
+            status("Custom RPC saved (empty = public failover)")
+        }
+        StakeBridge.advertise(this)
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -82,7 +98,7 @@ class MainActivity : Activity() {
         busy(true)
         status("Loading…")
         Thread {
-            val result = runCatching { HexRpc.loadOpenStakes(raw) }
+            val result = runCatching { HexRpc.loadOpenStakes(this, raw) }
             runOnUiThread {
                 busy(false)
                 result.onSuccess { snap ->

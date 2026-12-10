@@ -12,4 +12,8 @@
     <string name="import_ics">Import HEX Watch .ics</string>
     <string name="import_ics_short">.ics</string>
     <string name="clear">Clear</string>
+    <string name="rpc_section">Custom RPC (optional · empty uses public failover)</string>
+    <string name="rpc_pulse_hint">PulseChain RPC URL</string>
+    <string name="rpc_eth_hint">Ethereum RPC URL</string>
+    <string name="save_rpc">Save RPC</string>
 </resources>

@@ -191,5 +191,55 @@
                 android:textColor="@color/muted"
                 android:textSize="13sp" />
         </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:gravity="center"
+            android:text="@string/rpc_section"
+            android:textColor="@color/muted"
+            android:textSize="12sp" />
+
+        <EditText
+            android:id="@+id/input_rpc_pulse"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/input_bg"
+            android:gravity="center"
+            android:hint="@string/rpc_pulse_hint"
+            android:inputType="textUri"
+            android:padding="12dp"
+            android:textColor="@color/ink"
+            android:textColorHint="@color/muted"
+            android:textSize="12sp" />
+
+        <EditText
+            android:id="@+id/input_rpc_eth"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/input_bg"
+            android:gravity="center"
+            android:hint="@string/rpc_eth_hint"
+            android:inputType="textUri"
+            android:padding="12dp"
+            android:textColor="@color/ink"
+            android:textColorHint="@color/muted"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/btn_save_rpc"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@android:color/transparent"
+            android:minWidth="0dp"
+            android:padding="10dp"
+            android:text="@string/save_rpc"
+            android:textAllCaps="false"
+            android:textColor="@color/pulse_cyan"
+            android:textSize="13sp" />
     </LinearLayout>
 </ScrollView>
