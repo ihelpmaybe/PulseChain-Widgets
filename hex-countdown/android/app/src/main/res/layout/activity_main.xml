@@ -156,6 +156,18 @@
                 android:textSize="13sp" />
 
             <Button
+                android:id="@+id/btn_sync_watch"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@android:color/transparent"
+                android:minWidth="0dp"
+                android:padding="10dp"
+                android:text="@string/sync_watch"
+                android:textAllCaps="false"
+                android:textColor="@color/pulse_cyan"
+                android:textSize="13sp" />
+
+            <Button
                 android:id="@+id/btn_import_ics"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

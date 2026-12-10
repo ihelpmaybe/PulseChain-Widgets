@@ -15,4 +15,6 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "hex-countdown"
+include(":core")
 include(":app")
+include(":wear")

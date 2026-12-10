@@ -5,7 +5,7 @@ Open-source **PulseChain / HEX** glances for your phone and watch. **MIT.**
 | App | Platforms | What it does |
 |-----|-----------|--------------|
 | **Pulse Glance** | Android phone · Wear OS · *Apple (source)* | DexScreener watchlist prices (any coin) + PulseChain heartbeat |
-| **Hex Countdown** | Android phone · *Apple (source)* | HEX stake maturity countdown + 14-day grace |
+| **Hex Countdown** | Android phone · Wear OS · *Apple (source)* | HEX stake maturity countdown + 14-day grace |
 
 **Start here:** [USAGE.md](./USAGE.md) — install, add coins, widgets, Wear sync, Apple Watch build path.
 
@@ -23,7 +23,8 @@ Open the latest **[Release](https://github.com/ihelpmaybe/PulseChain-Widgets/rel
 
 - `pulse-glance.apk` — prices widget (phone)
 - `pulse-glance-wear.apk` — Wear OS / Galaxy Watch (when published in a release; also buildable from source)
-- `hex-countdown.apk` — stake countdown widget
+- `hex-countdown.apk` — stake countdown widget (phone)
+- `hex-countdown-wear.apk` — same countdown on Wear OS (when published; also buildable from source)
 
 ### 2. Allow install from this source
 
@@ -82,9 +83,10 @@ cd pulse-glance
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-apk.ps1 -Target phone
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-apk.ps1 -Target wear
 
-# Hex Countdown
+# Hex Countdown (phone and/or Wear)
 cd ..\hex-countdown
-powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-apk.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-apk.ps1 -Target phone
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-apk.ps1 -Target wear
 ```
 
 APK outputs:
@@ -92,5 +94,6 @@ APK outputs:
 - `pulse-glance/android/phone/build/outputs/apk/debug/phone-debug.apk`
 - `pulse-glance/android/wear/build/outputs/apk/debug/wear-debug.apk`
 - `hex-countdown/android/app/build/outputs/apk/debug/app-debug.apk`
+- `hex-countdown/android/wear/build/outputs/apk/debug/wear-debug.apk`
 
 Apple build: [apple/README.md](./apple/README.md).

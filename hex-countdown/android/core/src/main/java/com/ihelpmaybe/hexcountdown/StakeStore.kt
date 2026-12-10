@@ -50,6 +50,10 @@ object StakeStore {
     private fun prefs(context: Context) =
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
+    fun toJson(snap: SnapshotCache): String = encode(snap)
+
+    fun fromJson(raw: String): SnapshotCache = parse(raw)
+
     private fun encode(snap: SnapshotCache): String {
         val arr = JSONArray()
         snap.stakes.forEach { s ->

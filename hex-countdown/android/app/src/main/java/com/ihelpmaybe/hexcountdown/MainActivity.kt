@@ -19,11 +19,16 @@ class MainActivity : Activity() {
         }
         findViewById<Button>(R.id.btn_import_wallet).setOnClickListener { importWallet() }
         findViewById<Button>(R.id.btn_refresh).setOnClickListener { refreshRpc() }
+        findViewById<Button>(R.id.btn_sync_watch).setOnClickListener {
+            StakeBridge.pushToWatch(this)
+            status("Pushed to watch (if paired)")
+        }
         findViewById<Button>(R.id.btn_import_ics).setOnClickListener { pickIcs() }
         findViewById<Button>(R.id.btn_clear).setOnClickListener {
             StakeStore.clear(this)
             paintFromCache()
             CountdownWidget.push(this, null)
+            StakeBridge.pushToWatch(this, null)
             status("Cleared")
         }
     }
@@ -53,6 +58,7 @@ class MainActivity : Activity() {
                 EventAlarm.scheduleNext(this)
                 paint(snap)
                 CountdownWidget.push(this, snap)
+                StakeBridge.pushToWatch(this, snap)
                 status("Saved · add the widget on your home screen")
             }
         }.start()
@@ -84,6 +90,7 @@ class MainActivity : Activity() {
                     EventAlarm.scheduleNext(this)
                     paint(snap)
                     CountdownWidget.push(this, snap)
+                    StakeBridge.pushToWatch(this, snap)
                     val n = NextStake.dedupe(snap.stakes).size
                     status(
                         if (n == 0) "No open stakes"
@@ -111,6 +118,7 @@ class MainActivity : Activity() {
                 StakeStore.save(this, local)
                 paint(local)
                 CountdownWidget.push(this, local)
+                StakeBridge.pushToWatch(this, local)
                 status("Updated")
                 return
             }
@@ -149,6 +157,7 @@ class MainActivity : Activity() {
     private fun busy(on: Boolean) {
         findViewById<Button>(R.id.btn_import_wallet).isEnabled = !on
         findViewById<Button>(R.id.btn_refresh).isEnabled = !on
+        findViewById<Button>(R.id.btn_sync_watch).isEnabled = !on
         findViewById<Button>(R.id.btn_import_ics).isEnabled = !on
     }
 

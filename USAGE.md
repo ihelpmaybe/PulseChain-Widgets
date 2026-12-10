@@ -47,17 +47,27 @@ Apple Watch **source is complete enough to open on a Mac**; this Windows environ
 
 ## Hex Countdown
 
-Shows days left until a HEX stake ends, plus the **14-day grace** window.
+Shows days left until a HEX stake **ends** (when you can start ending / unstake flow), plus the **14-day grace** window after that.
+
+The phone owns the data. Wear OS shows the same “next stake” countdown after sync.
 
 ### Android phone
 
 1. Install `hex-countdown.apk` from Releases (or build from source).
-2. Open the app → paste a wallet address **or** import a HEX Watch maturity `.ics`.
-3. Refresh, then add the **Hex Countdown** home-screen widget.
+2. Open the app → paste a **public wallet address** **or** import a HEX Watch maturity `.ics`.
+3. Tap **Save** / **Refresh**. Stakes are stored on the phone (no seed phrase).
+4. Add the **Hex Countdown** home-screen widget.
+5. Optional: tap **Sync to watch** when Wear Hex Countdown is installed and paired.
+
+### Wear OS / Galaxy Watch
+
+1. Build/install the Wear APK (`hex-countdown` → `-Target wear`, or `scripts/install-wear.ps1`).
+2. Open **Hex Countdown** on the watch — it requests the phone snapshot (or use **Sync to watch** on the phone).
+3. You’ll see days **until end**, or **grace left**, matching the phone tile.
 
 ### iPhone
 
-Build from [`apple/`](./apple/) (Hex Countdown targets). Same Mac/Xcode path as Pulse Glance.
+Build from [`apple/`](./apple/) (Hex Countdown targets). Same Mac/Xcode path as Pulse Glance. (Watch face for Hex Countdown on Apple Watch is not shipped yet — phone widget only on Apple.)
 
 ---
 
