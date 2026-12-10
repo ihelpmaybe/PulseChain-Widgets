@@ -1,6 +1,6 @@
 # PulseChain Widgets
 
-Android **phone** home-screen widgets for PulseChain / HEX.
+Android **phone** home-screen widgets for PulseChain / HEX. **MIT open source.**
 
 | App | What it does |
 |-----|--------------|
@@ -9,9 +9,9 @@ Android **phone** home-screen widgets for PulseChain / HEX.
 
 Unofficial. Not financial advice. Not affiliated with HEX.COM, PulseChain, or Richard Heart.
 
-## Install (phone)
+## Install (Android phone)
 
-These are sideloaded Android apps (not on the Play Store yet).
+These APKs are sideloaded from GitHub Releases (not published by this project on the Play Store).
 
 ### 1. Download the APKs
 
@@ -37,6 +37,20 @@ On your phone, open the downloaded file. If Android blocks it, allow installs fr
 4. Drag the widget onto the home screen and resize if you want  
 
 You can install one app or both.
+
+## iPhone / App Store
+
+There is **no iPhone build** in this repo today. iOS cannot install these Android APKs.
+
+You are welcome to **fork this project**, build an Apple (WidgetKit / iOS) version, and **submit it to the App Store yourself**. That store listing, Apple developer account, review, and compliance are **your** responsibility.
+
+## Publishing to Google Play (or other Android stores)
+
+Same deal: this project ships source + GitHub APKs under the **MIT License**. You may fork, rebrand as allowed by the license, and **publish to the Play Store (or any store) yourself**. You accept full responsibility for the listing, signing keys, store policies, privacy disclosures, and support.
+
+## License
+
+[MIT](./LICENSE) — use, modify, redistribute, and publish. Keep the copyright notice. No warranty.
 
 ## Build from source (optional)
 
