@@ -1,0 +1,41 @@
+# Generated glance (prices go stale)
+shared/live-glance.json
+
+# Android / Gradle
+android/.gradle/
+android/**/build/
+android/local.properties
+android/*.iml
+android/.idea/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Apple / Xcode
+apple/**/xcuserdata/
+apple/**/DerivedData/
+apple/**/*.xcuserstate
+apple/**/build/
+*.ipa
+
+# Node / OS
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+.android-sdk/
+.android-dl/
+_smoke/
+.cursor-usage/
+docs/_research-*.md
+

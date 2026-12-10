@@ -1,0 +1,40 @@
+# Local verify
+**/_smoke/
+
+# Android / Gradle
+**/.gradle/
+**/build/
+**/local.properties
+**/*.iml
+**/.idea/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Lean SDK
+**/.android-sdk/
+**/.android-dl/
+
+# Generated glance
+**/shared/live-glance.json
+
+# Not part of PulseChain Widgets ship (phone widgets only)
+pulse-glance/android/wear/
+pulse-glance/apple/
+pulse-glance/starters/
+pulse-glance/docs/_research-*.md
+pulse-glance/docs/LAYOUT-RESEARCH.md
+pulse-glance/docs/RESEARCH-SHORTLIST.md
+pulse-glance/AGENTS.md
+
+# Agent / OS
+**/.cursor-usage/
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+.idea/
+.vscode/
+*.swp
