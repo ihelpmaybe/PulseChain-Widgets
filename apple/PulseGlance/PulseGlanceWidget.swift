@@ -53,11 +53,15 @@ struct PulseGlanceWidgetView: View {
     var entry: GlanceEntry
 
     var body: some View {
-        let hex = entry.payload.hex
-        let pls = entry.payload.pls
-        VStack(alignment: .leading, spacing: 6) {
-            row(label: hex?.label ?? "HEX", primary: hex?.primary ?? "—", secondary: hex?.secondary ?? "", up: (hex?.change24h ?? 0) >= 0)
-            row(label: pls?.label ?? "PLS", primary: pls?.primary ?? "—", secondary: pls?.secondary ?? "", up: (pls?.change24h ?? 0) >= 0)
+        VStack(alignment: .leading, spacing: 4) {
+            ForEach(Array(entry.payload.strips.prefix(5))) { strip in
+                row(
+                    label: strip.label,
+                    primary: strip.primary,
+                    secondary: strip.secondary ?? "",
+                    up: (strip.change24h ?? 0) >= 0
+                )
+            }
             HStack {
                 Text("Pulse")
                     .font(.caption2.weight(.semibold))
@@ -117,6 +121,6 @@ struct PulseGlanceWidget: Widget {
         }
         .configurationDisplayName("Pulse Glance")
         .description("PulseChain / HEX prices from DexScreener.")
-        .supportedFamilies([.systemSmall, .systemMedium])
+        .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
     }
 }

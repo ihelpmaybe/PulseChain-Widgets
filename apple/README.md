@@ -1,28 +1,62 @@
 # Apple port — PulseChain Widgets
 
-SwiftUI + **WidgetKit** source for:
+SwiftUI + **WidgetKit** + **watchOS** sources for Pulse Glance and Hex Countdown.
 
-- **Pulse Glance** — home-screen widget + small config app (DexScreener prices)
-- **Hex Countdown** — home-screen widget + small config app (HEX stake maturity + 14-day grace)
+**Source only.** You need a **Mac with Xcode** to compile, sign, and install. There is no Windows build path and no prebuilt IPA from this project.
 
-This tree is **source only**. It is built on a **Mac with Xcode**. This Windows desk does not compile or sign iOS apps.
+For everyday product steps (what buttons do, watchlists, widgets), start with the repo [USAGE.md](../USAGE.md).
 
-## What you get
+---
 
-| Target | Role |
-|--------|------|
-| `PulseGlance` | iOS app — paste Dex link / contract / ticker |
-| `PulseGlanceWidget` | WidgetKit extension — prices + Pulse heartbeat |
-| `HexCountdown` | iOS app — paste wallet |
-| `HexCountdownWidget` | WidgetKit extension — days to end / grace |
+## What ships in this folder
 
-Shared math/RPC live under `Shared/`.
+| Target | What the user gets |
+|--------|--------------------|
+| `PulseGlance` | iPhone app — manage watchlist, refresh quotes, **Sync to Apple Watch** |
+| `PulseGlanceWidget` | iPhone home-screen widget — up to **five** coins + Pulse status |
+| `PulseGlanceWatch` | Apple Watch app — scrollable price list, Refresh, splash while loading |
+| `PulseGlanceWatchWidget` | Watch complications / Smart Stack |
+| `HexCountdown` | iPhone app — stake maturity inputs |
+| `HexCountdownWidget` | iPhone home-screen countdown widget |
+
+Shared helpers: `Shared/`. Networking / DexScreener: `PulseGlance/GlanceClient.swift` (phone, widgets, and watch reuse it).
+
+**Default watchlist (premiers):** HEX, PLS, PLSX, INC, PRVX — same as Android Pulse Glance. Add any DexScreener coin from the iPhone app.
+
+**Phone → Watch list sync:** WatchConnectivity (`PhoneWatchSync` on iPhone, `WatchlistPull` on watch). The iPhone owns the list.
+
+App Group: `group.com.ihelpmaybe.pulsechainwidgets` (apps + widgets share cached glance JSON).
+
+---
+
+## How to use (after you install a build)
+
+### iPhone — Pulse Glance
+
+1. Open **Pulse Glance**.
+2. Premiers are already listed. To add a coin: paste a DexScreener link, `0x` contract, or ticker → **Add**.
+3. **Refresh quotes** pulls live USD + 24h change.
+4. **Reset premiers** restores the five defaults.
+5. **Sync to Apple Watch** pushes the list to a paired watch.
+6. Add the widget: long-press home → **Edit Home Screen** → **Add Widget** → **Pulse Glance**. Use a larger size for more rows.
+
+### Apple Watch — Pulse Glance
+
+1. Open **Pulse Glance** on the watch (installed with the iPhone app).
+2. Wait for splash → list, or tap **Refresh**.
+3. Scroll for each coin and Pulse status.
+4. If the list looks wrong, sync again from the iPhone app while the watch is nearby and unlocked.
+
+### Hex Countdown
+
+Open the Hex Countdown iPhone app, paste a wallet (or use the flows the UI offers), refresh, then add the Hex Countdown widget.
+
+---
 
 ## Build on a Mac
 
 1. Install **Xcode** (16+ recommended) and accept the license.
-2. Optional but easy: [XcodeGen](https://github.com/yonaskolb/XcodeGen)  
-   `brew install xcodegen`
+2. Install [XcodeGen](https://github.com/yonaskolb/XcodeGen): `brew install xcodegen`
 3. From this `apple/` folder:
 
 ```bash
@@ -30,23 +64,41 @@ xcodegen generate
 open PulseChainWidgets.xcodeproj
 ```
 
-4. In Xcode, pick a team for signing (your Apple ID / paid developer account for device + App Store).
-5. Run **PulseGlance** or **HexCountdown** on a simulator or device.
-6. Long-press the home screen → **Edit Home Screen** → **Add Widget** → add the matching widget.
+4. In Xcode, set **Signing Team** on every target (your Apple ID; paid account for device + App Store).
+5. Select the **PulseGlance** scheme → run on an iPhone simulator or device (Watch app embeds with it).
+6. For watch-only debugging: select **PulseGlanceWatch** → Watch simulator or paired hardware.
+7. First run: open the iPhone app once so the watchlist and App Group cache exist.
 
-App Group (both apps): `group.com.ihelpmaybe.pulsechainwidgets` — widgets read the same cached JSON the apps write.
+Without XcodeGen: create the six targets above manually and add the Swift files from each folder. Bundle IDs must match `project.yml`.
 
-If you skip XcodeGen, create two iOS App targets + two Widget Extension targets and add the Swift files from each folder (same bundle IDs as `project.yml`).
+### Bundle IDs
 
-## Sideload / jailbreak / App Store
+| Target | Bundle ID |
+|--------|-----------|
+| PulseGlance | `com.ihelpmaybe.pulseglance` |
+| PulseGlanceWidget | `com.ihelpmaybe.pulseglance.widget` |
+| PulseGlanceWatch | `com.ihelpmaybe.pulseglance.watchkitapp` |
+| PulseGlanceWatchWidget | `com.ihelpmaybe.pulseglance.watchkitapp.widget` |
+| HexCountdown | `com.ihelpmaybe.hexcountdown` |
+| HexCountdownWidget | `com.ihelpmaybe.hexcountdown.widget` |
 
-- **App Store:** fork or clone, build with your developer account, submit **yourself**. Listing, privacy nutrition labels, and review are your responsibility.
-- **Sideload:** use whatever tooling you already trust (AltStore, TrollStore, enterprise, etc.). This project does **not** ship jailbreak tools or step-by-step jailbreak instructions.
-- **MIT License** still applies — keep the copyright notice.
+---
+
+## Honest limits
+
+- Token **logos** on watch use letter monograms until you add PNG assets in Xcode.
+- Layout and WatchConnectivity must be verified on a **real Mac + devices** — not verified from Windows.
+- This project does not enroll you in Apple Developer, submit the App Store listing, or ship jailbreak tooling.
+
+## App Store / sideload
+
+- **App Store:** build and submit with **your** developer account. Privacy labels, screenshots, and review are your responsibility.
+- **Sideload:** use tooling you already trust. No jailbreak instructions here.
+- License: [MIT](../LICENSE) — keep the copyright notice.
 
 ## Not included
 
 - Paid Apple Developer enrollment  
 - Store screenshots / ASC metadata  
 - Push notifications / always-on server  
-- Wallet signing (read-only)
+- Wallet connect or signing

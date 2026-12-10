@@ -21,7 +21,27 @@ struct WatchItem: Codable, Identifiable, Equatable {
         label: "PLS",
         pairUrl: nil
     )
-    static let defaults: [WatchItem] = [hex, wpls]
+    static let plsx = WatchItem(
+        chainId: "pulsechain",
+        address: "0x95B303987A60C71504D99Aa1b13B4DA07b0790ab",
+        label: "PLSX",
+        pairUrl: nil
+    )
+    static let inc = WatchItem(
+        chainId: "pulsechain",
+        address: "0x2fa878Ab3F87CC1C9737Fc071108F904c0B0C95d",
+        label: "INC",
+        pairUrl: nil
+    )
+    static let prvx = WatchItem(
+        chainId: "pulsechain",
+        address: "0xF6f8Db0aBa00007681F8fAF16A0FDa1c9B030b11",
+        label: "PRVX",
+        pairUrl: nil
+    )
+
+    /// Premiers — same set as Android Pulse Glance.
+    static let defaults: [WatchItem] = [hex, wpls, plsx, inc, prvx]
 }
 
 struct GlanceStrip: Codable, Identifiable {

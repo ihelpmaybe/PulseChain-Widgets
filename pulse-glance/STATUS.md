@@ -6,6 +6,7 @@
 
 ## Recent
 
+- 2026-12-10 — Apple Watch source: Wear-parity SwiftUI, premiers, WatchConnectivity sync, complications, XcodeGen watchOS targets under `apple/` (no Mac binary yet).
 - 2026-12-10 — Phone widget shows up to five watchlist coins + Pulse status.
 - 2026-12-10 — Phone owns watchlist (premiers default; any Dex coin). Pushes to paired Wear via MessageClient; watch requests on open. Sync button on phone.
 - 2026-12-10 — Wear OS APK wired into Gradle; logos + full-face splash; shared `WatchlistStore` in `:core`.
@@ -14,5 +15,5 @@
 
 ## Next
 
-1. Apple Watch remains Mac-parked until an Xcode build host is available.
+1. Apple Watch **source** is ready under `apple/PulseGlanceWatch/` — still needs a Mac/Xcode pass to compile, sign, and prove on hardware.
 2. Optional Play / GitHub Release packaging for the Wear APK beside the phone APK.

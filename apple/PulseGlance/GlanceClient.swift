@@ -216,7 +216,7 @@ enum GlanceClient {
         var req = URLRequest(url: url, timeoutInterval: 20)
         req.httpMethod = method
         req.setValue("application/json", forHTTPHeaderField: "Accept")
-        req.setValue("PulseGlance/0.4-ios", forHTTPHeaderField: "User-Agent")
+        req.setValue("PulseGlance/0.6-ios", forHTTPHeaderField: "User-Agent")
         if let body {
             req.httpBody = body
             req.setValue("application/json", forHTTPHeaderField: "Content-Type")
